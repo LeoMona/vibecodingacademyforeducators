@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build It With AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical, encouraging — a teacher talking to teachers.
+   IDEA: a classroom pinboard / exercise book where lessons are tick-off cards.
+   PICTURE: a laptop where a typed prompt becomes a little quiz app.
+   COLOUR and TYPE: sunflower yellow field, ink, electric blue accent; Space Grotesk + Atkinson Hyperlegible.
+   LAYOUT: sticky nav, one view at a time: home, lessons, guided build, pathways, glossary, certificate. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14151a);--ink:light-dark(#1b1b1f,#f1f0ea);--soft:light-dark(#5a5a63,#b4b3ad);--sun:light-dark(#ffcf33,#3a3112);--sunink:light-dark(#1b1b1f,#ffe58a);--blue:light-dark(#2f5bff,#8ea6ff);--card:light-dark(#f6f5f0,#1e2027);--line:light-dark(#e3e1d8,#33353e);--ok:light-dark(#1f7a45,#6fd39a);--bad:light-dark(#b3261e,#ff8a7a);--fs:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}h3{font-size:1.2rem}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.sub{max-width:46em;color:var(--soft);margin-top:0}
+button,.btn{font:inherit;min-height:44px;padding:.55em 1.1em;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.4em}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.primary,button.primary{background:var(--ink);color:var(--bg)}
+input,textarea{font:inherit;font-size:max(16px,1rem);min-height:44px;padding:.5em .8em;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--bg);padding:8px}
+[data-view]{display:none}[data-view].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--sunink);border-bottom:2px solid color-mix(in srgb,var(--sunink) 15%,transparent)}
+.bar1{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px)}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem;color:inherit;text-decoration:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px}.tools button{min-height:40px;padding:.3em .75em;border-color:currentColor;background:transparent;color:inherit;font-size:.9rem}
+.menu{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px}
+.menu a{flex:none;color:inherit;text-decoration:none;font-weight:700;padding:.45em .9em;border-radius:99px;display:inline-flex;align-items:center;gap:.35em;min-height:40px}
+.menu a[aria-current=page]{background:var(--sunink);color:var(--sun)}
+.lock{width:14px;height:14px;flex:none}
+</style>
+<header class="top">
+  <div class="bar1">
+    <a class="brand" href="#home">Monica Joshi · Build It With AI</a>
+    <div class="tools" aria-label="Display options">
+      <button id="aMinus" aria-label="Smaller text">A−</button>
+      <button id="aPlus" aria-label="Larger text">A+</button>
+      <button id="theme" aria-label="Switch light or dark mode">Dark mode</button>
+      <button id="reset">Clear my progress</button>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Course sections">
+    <a href="#home">Home</a><a href="#lessons">Lessons</a><a href="#build">Guided build</a><a href="#pathways">Project pathways</a><a href="#glossary">Glossary</a><a href="#certificate" id="certLink"><svg class="lock" id="lockIc" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>Certificate</a>
+  </nav>
+</header>
+<main id="main">
+
+<!-- HOME -->
+<style>
+.hero{background:var(--sun);color:var(--sunink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:.35em}
+.kicker{font-weight:700;margin:0 0 .6em}
+.hero p.lead{font-size:1.12rem;max-width:34em;margin:0 0 1.3em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.hero .btn{border-color:var(--sunink);color:var(--sunink);background:transparent}.hero .btn.primary{background:var(--sunink);color:var(--sun)}
+.meter{margin-top:1.4em;max-width:30em}.bar{height:12px;border-radius:99px;background:color-mix(in srgb,var(--sunink) 15%,transparent);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sunink);transition:width .5s}
+.pic svg{width:100%;height:auto;display:block}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:1em}
+.inc a{background:var(--card);border-radius:14px;padding:18px;color:inherit;text-decoration:none;border:2px solid transparent}.inc a:hover{border-color:var(--blue)}
+.inc b{display:block;font-family:"Space Grotesk",sans-serif;font-size:1.05rem;margin-bottom:.2em}.inc p{margin:0;color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:1.4em 0 0;padding:0;list-style:none;font-weight:700}.facts span{color:var(--soft);font-weight:400}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;counter-reset:s;margin-top:1em}
+.how div{border-top:4px solid var(--ink);padding-top:12px}.how p{margin:0;color:var(--soft)}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+</style>
+<section data-view="home">
+  <div class="hero band"><div class="wrap hgrid">
+    <div>
+      <p class="kicker">Professional learning for teachers · Learn by making</p>
+      <h1>Build It With AI: vibe coding for teachers</h1>
+      <p class="lead">Describe the classroom tool you wish existed, and build it with an AI assistant. In twelve short lessons you'll plan, prompt, test and publish your own websites, quizzes, games and simulations, keeping learning, accessibility and your professional judgement in charge.</p>
+      <div class="cta"><a class="btn primary" href="#lessons" id="startBtn">Start learning</a><a class="btn" href="#pathways">Browse project pathways</a></div>
+      <div class="meter"><p style="margin:0 0 .3em;font-weight:700" id="progTxt">0 of 12 lessons complete</p><div class="bar"><i id="progBar"></i></div></div>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 520 380">
+        <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b2d36"/><stop offset="1" stop-color="#15161b"/></linearGradient></defs>
+        <ellipse cx="260" cy="352" rx="230" ry="16" fill="#000" opacity=".12"/>
+        <rect x="70" y="30" width="380" height="250" rx="16" fill="url(#g1)"/><rect x="84" y="44" width="352" height="222" rx="8" fill="#fbfaf5"/>
+        <rect x="40" y="280" width="440" height="22" rx="10" fill="#2b2d36"/><rect x="40" y="280" width="440" height="5" rx="2" fill="#4a4d5a"/>
+        <rect x="98" y="58" width="150" height="194" rx="8" fill="#eef1ff"/>
+        <rect x="108" y="70" width="120" height="34" rx="8" fill="#2f5bff"/><rect x="116" y="80" width="90" height="5" rx="2" fill="#fff"/><rect x="116" y="91" width="64" height="5" rx="2" fill="#fff" opacity=".8"/>
+        <rect x="118" y="114" width="110" height="28" rx="8" fill="#fff"/><rect x="126" y="123" width="70" height="5" rx="2" fill="#9aa"/><rect x="126" y="132" width="50" height="4" rx="2" fill="#ccd"/>
+        <rect x="108" y="152" width="120" height="34" rx="8" fill="#2f5bff"/><rect x="116" y="163" width="96" height="5" rx="2" fill="#fff"/><rect x="116" y="174" width="56" height="5" rx="2" fill="#fff" opacity=".8"/>
+        <rect x="108" y="218" width="120" height="22" rx="11" fill="#fff" stroke="#c8ccdf"/>
+        <path d="M258 150h18m-8-8 8 8-8 8" stroke="#1b1b1f" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="288" y="58" width="134" height="194" rx="8" fill="#fff" stroke="#e3e1d8"/><rect x="300" y="72" width="80" height="9" rx="3" fill="#1b1b1f"/><rect x="300" y="90" width="110" height="5" rx="2" fill="#bbb"/>
+        <g id="opt"><rect x="300" y="106" width="110" height="26" rx="7" fill="#f6f5f0" stroke="#e3e1d8"/><circle cx="313" cy="119" r="5" fill="none" stroke="#999" stroke-width="2"/><rect x="324" y="116" width="60" height="6" rx="3" fill="#999"/></g>
+        <use href="#opt" y="34"/>
+        <rect x="300" y="174" width="110" height="26" rx="7" fill="#e7f6ee" stroke="#1f8a4c"/><circle cx="313" cy="187" r="5" fill="#1f8a4c"/><rect x="324" y="184" width="60" height="6" rx="3" fill="#1f8a4c"/>
+        <rect x="300" y="214" width="56" height="24" rx="7" fill="#ffcf33"/>
+        <g transform="translate(420 20) rotate(8)"><rect width="78" height="70" rx="4" fill="#fff59d"/><rect x="10" y="16" width="54" height="5" rx="2" fill="#7a6a00"/><rect x="10" y="28" width="44" height="5" rx="2" fill="#7a6a00"/><rect x="10" y="40" width="50" height="5" rx="2" fill="#7a6a00"/><circle cx="39" cy="4" r="6" fill="#e4572e"/></g>
+      </svg>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>What this course gives you</h2>
+    <div class="inc">
+      <a href="#lessons"><b>12 core lessons</b><p>Short readings, key points and two check questions each.</p></a>
+      <a href="#build"><b>Step-by-step guided build</b><p>Make a working flashcard app from scratch, one checkpoint at a time.</p></a>
+      <a href="#build"><b>Code practice</b><p>A live playground: edit code and see the result instantly.</p></a>
+      <a href="#pathways"><b>30 project recipes</b><p>Ready-to-adapt ideas across four pathways, each with a starter prompt.</p></a>
+      <a href="#glossary"><b>Glossary</b><p>Plain-language meanings of the words you'll meet.</p></a>
+      <a href="#certificate"><b>Personal certificate</b><p>Unlocks only when all twelve lessons are passed.</p></a>
+    </div>
+    <ul class="facts"><li><span>Level:</span> all levels</li><li><span>Time:</span> about 4–5 hours</li><li><span>Lessons:</span> 12</li><li><span>You need:</span> a browser and an AI assistant</li><li><span>Prerequisites:</span> none</li></ul>
+    <h2 style="margin-top:1.6em">How completion works</h2>
+    <div class="how">
+      <div><h3>1. Read each lesson</h3><p>Every lesson has a short explanation, key points and a prompt to try.</p></div>
+      <div><h3>2. Pass both check questions</h3><p>A lesson is complete only when both of its questions are answered correctly. You can retry as often as you like.</p></div>
+      <div><h3>3. Unlock your certificate</h3><p>When all twelve lessons are complete, the certificate page opens and records your completion date.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- LESSONS -->
+<style>
+#lessonsV{background:var(--card)}
+.lgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.list button{width:100%;justify-content:flex-start;text-align:left;border:2px solid transparent;background:var(--bg);font-weight:400;border-radius:10px;padding:.5em .8em}
+.list button[aria-current=true]{border-color:var(--blue)}
+.list .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--card);border:2px solid var(--line)}
+.list .done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.reader{background:var(--bg);border-radius:18px;padding:clamp(18px,3vw,36px);border:2px solid var(--line)}
+.reader .meta{color:var(--soft);margin:0 0 .3em;font-weight:700}
+.reader ul{padding-left:1.2em}.reader li{margin:.3em 0}
+.prompt{background:var(--card);border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;margin:1em 0}
+.prompt p{margin:0 0 .6em;white-space:pre-wrap}
+.quiz{border-top:2px dashed var(--line);margin-top:1.4em;padding-top:1.2em}
+.qq{margin-bottom:1.2em}.qq>p{font-weight:700;margin:.2em 0}
+.opts{display:grid;gap:8px;margin:.6em 0}
+.opts button{justify-content:flex-start;text-align:left;font-weight:400;border-color:var(--line)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{min-height:1.5em;margin:.2em 0;font-weight:700}
+.status{padding:12px 16px;border-radius:10px;font-weight:700;background:var(--card)}
+.status.ok{background:color-mix(in srgb,var(--ok) 15%,var(--bg));color:var(--ok)}
+.notes textarea{min-height:90px;resize:vertical}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:1.4em}
+@media(max-width:820px){.lgrid{grid-template-columns:1fr}.list{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}}
+</style>
+<section data-view="lessons" class="band" id="lessonsV"><div class="wrap">
+  <h2>The twelve lessons</h2>
+  <p class="sub">Work through them in order, or jump to what you need. A lesson is complete when you answer both of its check questions correctly. Your progress and notes are saved only in this browser.</p>
+  <div class="lgrid">
+    <ol class="list" id="list" aria-label="Lessons"></ol>
+    <article class="reader" id="reader"></article>
+  </div>
+</div></section>
+
+<!-- GUIDED BUILD + PLAYGROUND -->
+<style>
+.steps{list-style:none;padding:0;margin:1em 0;display:grid;gap:12px}
+.step{border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.step.ok{border-color:var(--ok)}
+.step label{display:flex;gap:.6em;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
+.step input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--ok);flex:none}
+.step p{margin:.3em 0}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:1em}
+.pg textarea{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:340px;resize:vertical;tab-size:2}
+.pg iframe{width:100%;min-height:340px;border:2px solid var(--line);border-radius:10px;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tasks{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:1em}
+@media(max-width:760px){.pg{grid-template-columns:1fr}}
+</style>
+<section data-view="build" class="band"><div class="wrap">
+  <h2>Guided build: a vocabulary flashcard app</h2>
+  <p class="sub">Follow these steps with any AI assistant. Copy each prompt, check the result, and tick the step when it works. By the end you'll have a finished, accessible tool ready to share with students.</p>
+  <p style="font-weight:700" id="buildProg"></p>
+  <ol class="steps" id="steps"></ol>
+  <h2 style="margin-top:1.4em" id="practice">Code practice playground</h2>
+  <p class="sub">Paste code from your AI assistant here, or edit the example, then press Run to see it. Nothing leaves your browser. Try the practice tasks below the playground.</p>
+  <div class="pg">
+    <label class="sr" style="display:block"><span style="font-weight:700">Your code (HTML, CSS and JavaScript)</span><textarea id="code" spellcheck="false"></textarea></label>
+    <div><span style="font-weight:700">Result</span><iframe id="out" title="Result of your code" sandbox="allow-scripts"></iframe></div>
+  </div>
+  <div class="row"><button class="primary" id="run">Run code</button><button id="resetCode">Restore example</button><button id="copyCode">Copy code</button></div>
+  <div class="tasks"><h3>Practice tasks</h3><ol id="tasks" style="margin:0;padding-left:1.3em"></ol></div>
+</div></section>
+
+<!-- PATHWAYS -->
+<style>
+.paths{display:flex;flex-wrap:wrap;gap:8px;margin:1em 0}
+.paths button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.recipe{border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:.5em}
+.recipe p{margin:0}.recipe .tag{color:var(--blue);font-weight:700;font-size:.85rem}
+.recipe details summary{cursor:pointer;font-weight:700;min-height:32px}
+.recipe details p{background:var(--card);border-radius:8px;padding:10px;margin:.4em 0;white-space:pre-wrap;font-size:.95rem}
+.recipe .tried{display:flex;gap:.5em;align-items:center;margin-top:auto;font-size:.95rem;min-height:36px}
+.recipe .tried input{width:20px;height:20px;min-height:0;accent-color:var(--ok)}
+</style>
+<section data-view="pathways" class="band"><div class="wrap">
+  <h2>Project pathways</h2>
+  <p class="sub">Thirty ready-to-adapt projects in four pathways. Pick one that matches what you teach, open its starter prompt, and change the details to fit your subject, age group and setting. Tick the ones you've built.</p>
+  <div class="paths" id="paths" role="group" aria-label="Choose a pathway"></div>
+  <p id="builtCount" style="font-weight:700"></p>
+  <div class="recipes" id="recipes"></div>
+</div></section>
+
+<!-- GLOSSARY -->
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:1em}
+.gl div{background:var(--card);border-radius:12px;padding:14px 16px}.gl p{margin:.2em 0 0;color:var(--soft)}
+</style>
+<section data-view="glossary" class="band"><div class="wrap">
+  <h2>Glossary</h2>
+  <p class="sub">The words you'll meet in this course, in plain language.</p>
+  <label for="gq" style="font-weight:700">Search the glossary</label>
+  <input id="gq" type="search" placeholder="e.g. prompt, HTML, hosting" style="max-width:420px;display:block">
+  <div class="gl" id="gl"></div>
+</div></section>
+
+<!-- CERTIFICATE -->
+<style>
+#certV{background:var(--sun);color:var(--sunink);min-height:70vh}
+.locked{max-width:640px;margin:0 auto;text-align:center}
+.locked svg{width:72px;height:72px;margin-bottom:.6em}
+.remain{list-style:none;padding:0;margin:1em 0;display:grid;gap:6px;text-align:left}
+.remain a{display:flex;justify-content:space-between;gap:10px;background:var(--bg);color:var(--ink);padding:.6em .9em;border-radius:10px;text-decoration:none;font-weight:700}
+.remain a span{color:var(--soft);font-weight:400;white-space:nowrap}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.certificate{background:#fff;color:#1b1b1f;border-radius:6px;padding:clamp(22px,4vw,44px);text-align:center;border:10px double #2f5bff;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.certificate h3{font-size:clamp(1.4rem,3vw,2rem)}
+.certificate .who{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:700;border-bottom:2px solid #1b1b1f;display:inline-block;padding:0 .4em;margin:.3em 0}
+.certificate .sig{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:1.4em;font-size:.95rem;text-align:left}
+#certV input{border-color:var(--sunink)}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+@media print{.top,.cform,.skip{display:none!important}#certV{background:#fff;min-height:0}.cgrid{grid-template-columns:1fr}.certificate{box-shadow:none}}
+</style>
+<section data-view="certificate" class="band" id="certV"><div class="wrap" id="certWrap"></div></section>
+
+</main>
+<style>
+footer{background:var(--ink);color:var(--bg)}footer p{margin:.3em 0;max-width:60em}
+</style>
+<footer class="band"><div class="wrap">
+  <h3>Keep building</h3>
+  <p>Build It With AI is a professional learning course created by Monica Joshi.</p>
+  <p>No accounts and no analytics. Your progress, notes and name are stored only on this device, and you can clear them at any time with "Clear my progress".</p>
+</div></footer>
+
+<script>
+{
+const L=[
+{t:"What vibe coding is, and isn't",m:"20 min",s:"Vibe coding means describing what you want in plain language and letting an AI assistant write the code, while you steer by testing and giving feedback. You act as the designer and the teacher. The AI is a fast but fallible builder.",k:["You don't need to know a programming language to start, but you do need to know what good learning looks like.","You stay responsible for the accuracy, fairness and safety of whatever you publish.","Small, specific tools (a vocabulary flashcard set, a timer, a sorting game) are the best first builds."],p:"I'm a teacher and new to coding. In plain language, explain what you can build for me as a single web page, what you can't do, and what I'll need to check myself.",q:[["Who is responsible for checking that a tool made with AI is accurate before students use it?",["The AI assistant","The teacher who builds and shares it","Nobody, because AI output is reviewed automatically"],1,"The AI can make mistakes confidently. The person who publishes the tool owns its quality."],["Which is the best first project for a beginner?",["A full school management system","A small, focused tool like a flashcard set","A multiplayer online game"],1,"Small tools are quick to build and test, and teach you the whole process."]]},
+{t:"Choosing your tools",m:"20 min",s:"You need two things: an AI assistant that can write code and a place to see the result. Many assistants can preview a web page right in the chat. Single-file HTML pages are the easiest to start with because they run in any browser.",k:["Start with a tool that shows a live preview so you can test straight away.","Ask for everything in one HTML file: it's simple to save, share and publish.","Check your school's policy on which AI tools staff may use."],p:"Please build everything as one self-contained HTML file with no external accounts or logins needed, so I can open it in any browser.",q:[["Why is a single self-contained HTML file a good format for beginners?",["It runs in any browser and is easy to save and share","It is the only format AI can write","It cannot contain mistakes"],0,"One file means nothing to install and nothing to connect."],["Before choosing an AI tool for school work, what should you check?",["Which one has the nicest logo","Your school's policy on approved AI tools","Whether students already use it at home"],1,"Your school may have rules about which tools staff can use, especially for anything involving students."]]},
+{t:"From learning goal to app idea",m:"25 min",s:"Begin with what students should learn, not with the technology. Write the learning objective, who the learners are, and what they'll actually do in the tool. That short brief becomes the backbone of every prompt.",k:["One objective per tool keeps it focused.","Describe the learner: age, reading level, language needs, devices.","Sketch the screens on paper: what appears first, what happens when they click."],p:"Learning goal: [what students should be able to do].\nLearners: [age, level, needs].\nActivity: [what they do on screen].\nHelp me turn this into a simple plan for a one-page web tool, listing the screens and interactions.",q:[["What should you decide first when planning a classroom tool?",["The colour scheme","The learning objective and the learners","Which programming language to use"],1,"Design follows purpose. A clear objective keeps both you and the AI focused."],["Why sketch the screens on paper before prompting?",["It's required by GitHub","It helps you describe exactly what should happen, so your prompt is clearer","AI can read paper sketches automatically"],1,"A quick sketch turns vague ideas into specific instructions."]]},
+{t:"Writing your first build prompt",m:"25 min",s:"A good build prompt has five parts: the purpose, the audience, the content, how it should behave and how it should look. Be specific about the content (give the real questions or words) so the AI doesn't invent it.",k:["Give the AI your own content rather than letting it make up facts.","Describe behaviour step by step: 'when a student clicks the wrong answer, show a hint'.","Ask for large text, clear buttons and good colour contrast from the start."],p:"Build a one-page quiz for 11-year-olds on fractions. Use these 8 questions and answers: [paste]. Show one question at a time, give a hint after a wrong answer, and show a score at the end. Use large readable text and high-contrast colours.",q:[["Why should you paste in your own questions rather than asking the AI to invent them?",["It makes the file smaller","AI can introduce factual errors or content that doesn't match your curriculum","AI refuses to write questions"],1,"Your own content is checked and aligned to what you teach."],["Which is NOT one of the five parts of a good build prompt?",["The audience","How it should behave","The price of the AI tool"],2,"Purpose, audience, content, behaviour and look are the five parts."]]},
+{t:"Reading and running what AI makes",m:"20 min",s:"You don't have to understand every line, but you should run the tool and use it like a student would. Ask the AI to explain any part in plain language, and to add comments to the code so you can find things later. Try the code practice playground in the Guided build section.",k:["Click every button, try wrong answers and empty inputs.","Ask: 'explain what this part does in two sentences'.","Save a copy of each working version before asking for changes."],p:"Add short plain-language comments to the code explaining each section, then list the three places I'd edit to change the questions, colours and title.",q:[["Before asking for changes, what's a good habit?",["Delete the old version","Save a copy of the version that works","Start a brand new chat"],1,"Keeping a working copy means you can always go back if a change breaks something."],["How should you test a new tool?",["Use it like a student would, including wrong answers and empty inputs","Only look at the code","Trust it if it looks nice"],0,"Students will click everything, so you should too."]]},
+{t:"Iterating: small changes, clear feedback",m:"25 min",s:"Improve your tool one change at a time. Describe what you see, what you expected, and what you want instead. Big multi-part requests tend to break things that were already working.",k:["One change per message is easier to check.","Use the pattern: 'Now it does X. I want Y instead.'","Tell the AI what must stay the same."],p:"Right now the score only appears at the end. I'd like a small progress bar at the top showing which question we're on. Keep everything else exactly as it is.",q:[["Which feedback is most useful to the AI?",["'Make it better'","'The Next button is hidden under the image on phones. Move it below the image and keep everything else the same.'","'Redo the whole thing with more features'"],1,"Specific feedback names the problem, the expected result and what must not change."],["Why ask for one change at a time?",["AI can only read short messages","It's easier to check each change and spot what broke","It costs less money"],1,"Small steps make problems easy to find and undo."]]},
+{t:"Debugging without panic",m:"25 min",s:"Things will break. When they do, describe the symptom precisely, share any error message, and ask the AI to find the cause before it rewrites anything. If you're going in circles, go back to your last working copy.",k:["Copy the exact error text if there is one.","Ask the AI to explain the cause first, then fix only that.","Two failed fixes in a row? Return to the last working version and try a different approach."],p:"When I click 'Check answer' nothing happens. There are no visible errors. Please explain the most likely cause first, then fix only that part.",q:[["You've asked for the same fix twice and it still fails. What's a sensible next step?",["Keep asking the same thing","Go back to your last working version and describe the problem a different way","Give up on the project"],1,"A fresh start from a working version usually helps more than repeating the same request."],["What should you share when reporting a bug to the AI?",["Only 'it's broken'","What you did, what happened, what you expected, and any error message","A screenshot of your desktop"],1,"Precise symptoms help the AI find the real cause."]]},
+{t:"Accessibility from the start",m:"25 min",s:"Every learner should be able to use what you build. Ask for accessible design from your first prompt, then check it: keyboard use, readable text, colour contrast, and labels that screen readers can announce.",k:["Can you use the whole tool with only the Tab and Enter keys?","Don't rely on colour alone: pair green and red with ticks, crosses or words.","Ask for alt text on images and labels on every input."],p:"Review this page for accessibility: keyboard navigation, focus outlines, colour contrast, screen reader labels and text size. List problems, then fix them.",q:[["Why shouldn't right and wrong answers be shown only with green and red?",["Those colours are old-fashioned","Some learners can't tell those colours apart, so meaning is lost","Browsers can't display red"],1,"Add icons or words so meaning doesn't depend on colour."],["What's a quick way to test keyboard accessibility?",["Use only Tab and Enter to complete the whole activity","Turn the screen brightness up","Zoom out to 50%"],0,"If you can't finish the activity with the keyboard alone, some learners can't either."]]},
+{t:"Privacy, safety and student data",m:"20 min",s:"The safest tool collects nothing. Avoid asking students for names or personal information, never paste student data into an AI chat, and prefer tools that keep any progress only in the browser.",k:["Never put student names, grades or records into prompts.","Ask the AI to confirm the page sends no data anywhere.","Follow your school's data protection and AI policies."],p:"Make sure this page stores nothing on a server and sends no data anywhere. If it saves progress, keep it only in the browser and add a button to clear it.",q:[["Which is the safest approach to student data in a tool you build?",["Collect names so you can track progress","Collect no personal data at all","Paste the class list into the AI to personalise it"],1,"If no personal data is collected, none can leak."],["Where is the safest place to keep a student's progress in a simple tool?",["On a public website database","In the student's own browser, with a button to clear it","In a shared spreadsheet"],1,"Browser-only storage stays on the device and can be cleared by the user."]]},
+{t:"Testing with real learners",m:"25 min",s:"Try the tool with a few students or colleagues before using it with a whole class. Watch where they hesitate, what they misread and what they skip. Their confusion is your next set of prompts.",k:["Test on the devices students actually use, including phones and tablets.","Watch quietly before helping: confusion shows what to fix.","Ask two questions: what was easy, what was confusing?"],p:"Here's what students found confusing when testing: [notes]. Suggest the smallest changes to fix each problem, then make them one at a time.",q:[["What's the most useful thing to do during a test with students?",["Explain every button before they start","Watch where they get stuck before stepping in","Only test on your own laptop"],1,"Watching first shows you the real problems."],["Why test on phones and tablets too?",["Students may use those devices, and layouts can break on small screens","Phones run code faster","It's required for GitHub Pages"],0,"A tool that works on your laptop may be unusable on a small screen."]]},
+{t:"Publishing and sharing",m:"25 min",s:"A single HTML file can be shared in many ways: uploaded to your learning platform, hosted free on GitHub Pages, or shared as a link from your AI tool. On GitHub, create a public repository, upload index.html, then turn on Pages in Settings.",k:["Check where your school allows teaching materials to be hosted.","On GitHub Pages, the main file must be named index.html.","Keep the original file so you can update it later."],p:"Write a short 'How to use this' panel for the top of the page for students, and a separate note for teachers explaining the learning goal and how long it takes.",q:[["Before publishing, what should you check first?",["That your school permits that hosting option","That the page has animations","That it uses the newest framework"],0,"School policy decides where materials can live."],["On GitHub Pages, what must your main file be called?",["home.html","index.html","website.txt"],1,"GitHub Pages opens index.html automatically as the front page."]]},
+{t:"Reflecting, licensing and growing",m:"20 min",s:"Look back at what worked, share your tool with colleagues, and decide how others may reuse it. A simple open licence lets other teachers adapt your work. Then pick your next, slightly bigger project from the pathways.",k:["Note what you'd do differently next time.","Add a licence line, such as Creative Commons, if you're happy for others to adapt it.","Choose a next project from the pathways."],p:"Help me write a short reflection on building this tool: what worked, what I learned about prompting, and one idea for my next project.",q:[["Why add an open licence to a tool you share?",["It makes the page load faster","It tells other teachers clearly how they may reuse and adapt it","It's required for every web page"],1,"A licence removes doubt about reuse."],["What's a good next step after finishing your first tool?",["Never change it again","Reflect on what worked and choose a slightly bigger project","Delete it and start over"],1,"Reflection plus a small stretch keeps your skills growing."]]}
+];
+const B=[
+["Plan it","Decide on 10 words for one topic you teach, with a short meaning and an example sentence for each.","Help me write 10 vocabulary words for [topic, age] as a list of word | meaning | example sentence, at a reading level suitable for [age]."],
+["First build","Ask the AI to make the basic app from your word list.","Build a one-page flashcard app in a single HTML file using these words: [paste list]. Show the word on the front; clicking the card flips it to show the meaning and example. Add Next and Previous buttons."],
+["Test it","Open the result and use it like a student: flip, go forward and back, reach the last card.","When I reach the last card and press Next, [describe what happens]. I want it to [go back to the first card / show a 'well done' message]. Keep everything else the same."],
+["Add shuffle and sorting","Let students shuffle cards and sort them into 'I know it' and 'Still learning'.","Add a Shuffle button and two buttons on each card: 'I know it' and 'Still learning'. Show how many are in each group. Keep everything else the same."],
+["Make it accessible","Check keyboard use, contrast, focus outlines and screen reader labels.","Review this app for accessibility: make the cards flip with Enter or Space, show clear focus outlines, check colour contrast, and add labels for screen readers. Then fix any problems."],
+["Publish and share","Name the file index.html and upload it to a GitHub repository, then turn on Pages.","Add a short 'How to use' line at the top for students and a footer with my name and a Creative Commons licence line."]
+];
+const EX=`<!-- Example: a tiny flashcard -->
+<style>
+  body { font-family: sans-serif; display: grid; place-items: center; min-height: 90vh; background: #fffbe6; }
+  .card { width: 260px; height: 160px; border-radius: 14px; background: #2f5bff; color: white;
+          display: grid; place-items: center; font-size: 26px; cursor: pointer; border: none; }
+</style>
+<button class="card" id="card">photosynthesis</button>
+<p>Click the card to flip it.</p>
+<script>
+  const card = document.getElementById('card');
+  let front = true;
+  card.onclick = () => {
+    front = !front;
+    card.textContent = front ? 'photosynthesis' : 'how plants make food from light';
+    card.style.fontSize = front ? '26px' : '18px';
+  };
+<\/script>`;
+const T=["Change the word and its meaning to one from your own subject.","Change the card colour from blue (#2f5bff) to another colour with good contrast.","Add a second paragraph telling students how many cards there are.","Ask your AI assistant to add a Next button with three more words, then paste its code here and run it."];
+const P=[
+{n:"Classroom tools",r:[["Visual lesson timer","A big countdown with phases (starter, main, plenary) and a gentle chime.","Build a full-screen lesson timer with three named phases I can edit, a large countdown, pause and reset buttons, and a soft sound at the end of each phase."],["Random name picker","Pick students fairly without repeats; names typed in on the day and never saved.","Build a random picker where I paste a list of names, it picks one at a time without repeats, and the list is cleared when the page closes."],["Group maker","Split a class into random groups of a chosen size.","Build a tool where I paste names and choose a group size, then it creates random groups I can reshuffle."],["Noise level display","A visual traffic light the teacher sets by hand for working noise.","Build a large traffic light display with green, amber and red modes, switched by clicking or the keys 1, 2 and 3, with a short label for each."],["Exit ticket board","Three quick reflection questions at the end of a lesson.","Build an exit ticket page with three questions I can edit, large answer boxes, and no data saved anywhere."],["Daily agenda board","Today's plan, learning objective and homework on one projected screen.","Build a projector-friendly agenda page with editable sections for date, learning objective, today's activities and homework, in very large text."],["Brain break spinner","A spinner that picks a one-minute movement or calm activity.","Build a spinner wheel with 8 editable brain-break activities that spins when clicked and shows the chosen one with a one-minute countdown."],["Classroom job rota","Rotate classroom jobs fairly each week.","Build a job rota where I enter jobs and student initials, and a 'Next week' button rotates the assignments."]]},
+{n:"Games and quizzes",r:[["Vocabulary flashcards","Flip cards with words on one side, meaning and example on the other.","Build flashcards from this list: [word, meaning, example]. Click to flip, buttons for next and shuffle, and a 'know it / still learning' sort."],["Self-marking quiz","Multiple choice with hints and a score at the end.","Build a quiz using these questions and answers: [paste]. One question at a time, a hint after a wrong answer, a score at the end."],["Matching pairs","Match terms to definitions by clicking.","Build a matching game with these pairs: [paste]. Click a term then its definition; correct pairs disappear; show time taken."],["Escape room","A chain of puzzles where each answer unlocks the next.","Build a five-stage escape room on [topic]. Each stage is a question; the right answer unlocks the next stage and a short story line."],["Sorting challenge","Sort items into the right categories.","Build a drag-and-drop sort with categories [A, B, C] and these items: [list]. Also allow sorting by keyboard. Show what's right and wrong at the end."],["Word search","A grid puzzle generated from your word list.","Build a word search that generates a 12x12 grid from these words: [list]. Students click first and last letters to select a word."],["Team quiz scoreboard","Keep score for teams during a class quiz.","Build a scoreboard for up to 6 teams with editable names, +1/−1 buttons, and a reset button, in large projector-friendly text."],["Hangman-style spelling game","Guess letters to complete subject words, with a friendly picture instead of a hanging figure.","Build a spelling guessing game using these words: [list]. Each wrong guess adds a petal to a flower picture instead of a hanging figure. Include an on-screen keyboard."]]},
+{n:"Simulations and explorers",r:[["Fraction visualiser","Sliders that show fractions as bars and circles.","Build a fraction explorer with numerator and denominator sliders that update a bar model and a pie model live."],["Plant growth simulator","Change light and water and watch a plant respond.","Build a simple simulation where students set light and water levels and see a drawn plant grow over 10 days, with a short explanation of what's happening."],["Interactive timeline","Click events on a timeline to read more.","Build a horizontal timeline of these events: [date, title, summary]. Clicking an event opens its summary below."],["Probability lab","Roll dice or flip coins many times and see the results build up.","Build a probability lab with coin and dice modes, buttons to run 1, 10 or 100 trials, and a bar chart of results compared with the expected values."],["Map explorer","Click regions of a simple drawn map to learn facts.","Build a simple drawn map of [region] with clickable areas that show a short fact card for each."],["Solar system scale model","See planets' sizes and distances to scale.","Build a scrolling solar system model where planet sizes and distances are to scale, with a fact card for each planet when clicked."],["Circuit builder","Switch bulbs and batteries on and off to see what lights up.","Build a simple series circuit simulation with a battery, a switch and up to three bulbs; students toggle parts and see which bulbs light and why."],["Graph plotter","Type an equation and see its graph.","Build a graph plotter for straight-line equations y = mx + c with sliders for m and c and a labelled grid."]]},
+{n:"Teacher productivity",r:[["Seating plan","Drag desks and names into a layout.","Build a seating plan tool with a grid of desks and initials I can type and drag, with nothing saved online."],["Rubric builder","Create a marking rubric and see it as a clean table.","Build a rubric builder: I add criteria and level descriptors, and it shows a clean table I can copy."],["Feedback bank","Store and search comment snippets for marking.","Build a feedback bank where I save short comments with tags, search them and copy one with a click. Keep it in this browser only."],["Lesson plan template","A guided form that produces a tidy lesson plan.","Build a lesson plan form (objective, starter, main, plenary, differentiation, resources) that shows a formatted plan to copy."],["Homework tracker","See which assignments are set and due, by class.","Build a simple homework tracker with class, task and due date, sorted by date, with overdue items highlighted. Store data in this browser only."],["Parent newsletter builder","Fill in sections and get a neat newsletter to copy.","Build a newsletter maker with sections for highlights, upcoming dates and reminders that produces a tidy, copyable layout."]]}
+];
+const G=[["AI assistant","A chatbot or tool that can understand your instructions and write text or code for you."],["Vibe coding","Building software by describing what you want in everyday language and refining it through testing and feedback."],["Prompt","The instruction you type to an AI assistant."],["Iteration","Improving something in small rounds: try, test, adjust, repeat."],["HTML","The language that sets out the content and structure of a web page."],["CSS","The language that controls how a web page looks: colours, sizes, layout."],["JavaScript","The language that makes a web page interactive, like flipping cards or checking answers."],["Bug","A mistake in code that makes something work differently from what you intended."],["Debugging","Finding and fixing bugs."],["Repository (repo)","A project folder on GitHub that holds your files and their history."],["GitHub Pages","A free GitHub feature that turns files in a repository into a public website."],["Commit","Saving a change to files in a GitHub repository, with a short note about what changed."],["Hosting","Putting a website on a server so others can open it with a link."],["Local storage","A small space in your own browser where a page can remember things, like your progress. It never leaves your device."],["Accessibility","Designing so everyone can use something, including people using keyboards, screen readers or larger text."],["Alt text","A short written description of an image, read aloud by screen readers."],["Colour contrast","How different text colour is from its background. Higher contrast is easier to read."],["Open licence","A statement that tells others how they may reuse and adapt your work, such as Creative Commons."]];
+const K={p:'biwa-progress',a:'biwa-answers',n:'biwa-name',fs:'biwa-fs',th:'biwa-theme',b:'biwa-build',r:'biwa-recipes',no:'biwa-notes',d:'biwa-done-date',id:'biwa-cert-id',code:'biwa-code'};
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const copy=(t,b)=>{const o=b.textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent=o,1500)},()=>{b.textContent='Select the text to copy'})};
+let done=new Set(get(K.p,[])),ans=get(K.a,{}),build=new Set(get(K.b,[])),tried=new Set(get(K.r,[])),notes=get(K.no,{}),cur=0,fs=get(K.fs,16),path=0;
+const all=()=>done.size===L.length;
+// display
+function setFs(){document.documentElement.style.setProperty('--fs',fs+'px');put(K.fs,fs)}
+function setTheme(t){if(t)document.documentElement.dataset.theme=t;const dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;$('theme').textContent=dark?'Light mode':'Dark mode'}
+setFs();setTheme(get(K.th,null));
+$('aMinus').onclick=()=>{fs=Math.max(14,fs-1);setFs()};
+$('aPlus').onclick=()=>{fs=Math.min(22,fs+1);setFs()};
+$('theme').onclick=()=>{const t=$('theme').textContent==='Dark mode'?'dark':'light';put(K.th,t);setTheme(t)};
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){for(const k of Object.values(K))if(k!==K.fs&&k!==K.th)try{localStorage.removeItem(k)}catch(e){}done=new Set();ans={};build=new Set();tried=new Set();notes={};cur=0;b.textContent='Clear my progress';delete b.dataset.c;renderAll()}else{b.dataset.c=1;b.textContent='Click again to confirm';setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent='Clear my progress'}},4000)}};
+// lessons
+function list(){$('list').innerHTML=L.map((l,i)=>`<li class="${done.has(i)?'done':''}"><button data-i="${i}" aria-current="${i===cur}"><span class="n">${done.has(i)?'✓':i+1}</span><span>${esc(l.t)}</span></button></li>`).join('')}
+function reader(){const l=L[cur],a=ans[cur]||[];
+ $('reader').innerHTML=`<p class="meta">Lesson ${cur+1} of ${L.length} · ${l.m}</p><h3 style="font-size:clamp(1.5rem,3vw,2rem)">${esc(l.t)}</h3><p>${esc(l.s)}</p><h3>Key points</h3><ul>${l.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="prompt"><b>Try this prompt</b><p>${esc(l.p)}</p><button class="cp">Copy prompt</button></div>
+ <div class="quiz"><h3>Check your understanding</h3>${l.q.map((q,qi)=>`<div class="qq"><p>${qi+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button data-q="${qi}" data-j="${j}" class="${a[qi]&&j===q[2]?'right':''}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${qi}" aria-live="polite" style="color:var(--ok)">${a[qi]?'✓ Correct. '+esc(q[3]):''}</p></div>`).join('')}
+ <p class="status ${done.has(cur)?'ok':''}" id="lstat">${done.has(cur)?'✓ Lesson complete':'Answer both questions correctly to complete this lesson.'}</p></div>
+ <div class="notes"><label for="nt" style="font-weight:700">My notes for this lesson</label><textarea id="nt" placeholder="Ideas, prompts that worked, things to try in class">${esc(notes[cur]||'')}</textarea></div>
+ <div class="nav"><button id="prev" ${cur?'':'disabled'}>← Previous</button><button id="next" class="primary" ${cur<L.length-1?'':'disabled'}>Next lesson →</button></div>`}
+function prog(){const n=done.size;$('progTxt').textContent=`${n} of ${L.length} lessons complete`;$('progBar').style.width=(n/L.length*100)+'%';$('lockIc').style.display=all()?'none':'';$('startBtn').textContent=n?(all()?'Review lessons':'Continue learning'):'Start learning'}
+function complete(i){if(done.has(i))return;done.add(i);put(K.p,[...done]);if(all()&&!get(K.d,null)){put(K.d,new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}));put(K.id,'BIWA-'+Date.now().toString(36).toUpperCase().slice(-6)+'-'+Math.random().toString(36).slice(2,6).toUpperCase())}list();prog();const s=$('lstat');s.className='status ok';s.textContent=all()?'✓ Lesson complete. You have finished the whole course: your certificate is unlocked!':'✓ Lesson complete'}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;list();reader();if(innerWidth<820)$('reader').scrollIntoView({behavior:'smooth'})});
+$('reader').addEventListener('input',e=>{if(e.target.id==='nt'){notes[cur]=e.target.value;put(K.no,notes)}});
+$('reader').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('cp')){copy(L[cur].p,b);return}
+ if(b.dataset.q!=null){const qi=+b.dataset.q,j=+b.dataset.j,q=L[cur].q[qi],ok=j===q[2];
+  b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('wrong'));b.classList.add(ok?'right':'wrong');
+  const f=$('fb'+qi);f.textContent=(ok?'✓ Correct. ':'✗ Not quite, try again. ')+(ok?q[3]:'');f.style.color=ok?'var(--ok)':'var(--bad)';
+  if(ok){(ans[cur]=ans[cur]||[])[qi]=true;put(K.a,ans);if(L[cur].q.every((_,k)=>ans[cur][k]))complete(cur)}return}
+ if(b.id==='prev'&&cur){cur--;list();reader();$('reader').scrollIntoView()}else if(b.id==='next'&&cur<L.length-1){cur++;list();reader();$('reader').scrollIntoView()}});
+// guided build
+function steps(){$('steps').innerHTML=B.map((s,i)=>`<li class="step ${build.has(i)?'ok':''}"><label><input type="checkbox" data-s="${i}" ${build.has(i)?'checked':''}> Step ${i+1}: ${esc(s[0])}</label><p>${esc(s[1])}</p><div class="prompt"><p>${esc(s[2])}</p><button data-c="${i}">Copy prompt</button></div></li>`).join('');$('buildProg').textContent=`${build.size} of ${B.length} steps done`+(build.size===B.length?'. Your flashcard app is finished!':'')}
+$('steps').addEventListener('change',e=>{const i=+e.target.dataset.s;e.target.checked?build.add(i):build.delete(i);put(K.b,[...build]);steps()});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)copy(B[+b.dataset.c][2],b)});
+const code=$('code');code.value=get(K.code,EX);
+const run=()=>{$('out').srcdoc=code.value;put(K.code,code.value)};
+$('run').onclick=run;$('resetCode').onclick=()=>{code.value=EX;run()};$('copyCode').onclick=e=>copy(code.value,e.currentTarget);
+code.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey){e.preventDefault();const s=code.selectionStart;code.setRangeText('  ',s,code.selectionEnd,'end')}else if(e.key==='Escape'){code.blur()}});
+$('tasks').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('');
+// pathways
+const total=P.reduce((n,p)=>n+p.r.length,0);
+function paths(){$('paths').innerHTML=P.map((p,i)=>`<button aria-pressed="${i===path}" data-p="${i}">${esc(p.n)} (${p.r.length})</button>`).join('');
+ $('builtCount').textContent=`You've built ${tried.size} of ${total} projects.`;
+ $('recipes').innerHTML=P[path].r.map((r,i)=>{const id=path+'-'+i;return `<div class="recipe"><span class="tag">${esc(P[path].n)}</span><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><details><summary>Starter prompt</summary><p>${esc(r[2])}</p><button class="cp2" data-r="${i}">Copy prompt</button></details><label class="tried"><input type="checkbox" data-t="${id}" ${tried.has(id)?'checked':''}> I've built this</label></div>`}).join('')}
+$('paths').addEventListener('click',e=>{const b=e.target.closest('button');if(b){path=+b.dataset.p;paths()}});
+$('recipes').addEventListener('click',e=>{const b=e.target.closest('.cp2');if(b)copy(P[path].r[+b.dataset.r][2],b)});
+$('recipes').addEventListener('change',e=>{const id=e.target.dataset.t;if(!id)return;e.target.checked?tried.add(id):tried.delete(id);put(K.r,[...tried]);$('builtCount').textContent=`You've built ${tried.size} of ${total} projects.`});
+// glossary
+function gloss(){const q=$('gq').value.trim().toLowerCase();const m=G.filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q));$('gl').innerHTML=m.length?m.map(g=>`<div><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join(''):'<p>No matching words.</p>'}
+$('gq').addEventListener('input',gloss);
+// certificate
+const lockSvg='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
+function cert(){const w=$('certWrap');
+ if(!all()){const left=L.map((l,i)=>[l,i]).filter(x=>!done.has(x[1]));
+  w.innerHTML=`<div class="locked">${lockSvg}<h2>Your certificate is locked</h2><p>The certificate opens once you have completed all ${L.length} lessons by answering every check question correctly. You have completed ${done.size} of ${L.length}.</p><div class="bar" style="margin:1em 0"><i style="width:${done.size/L.length*100}%"></i></div><h3>Lessons still to complete</h3><ul class="remain">${left.map(([l,i])=>`<li><a href="#lessons" data-go="${i}">${i+1}. ${esc(l.t)}<span>${l.m}</span></a></li>`).join('')}</ul></div>`;return}
+ const name=get(K.n,'');
+ w.innerHTML=`<div class="cgrid"><div class="cform"><h2>Congratulations!</h2><p>You have completed all ${L.length} lessons of Build It With AI.</p><label for="nm" style="font-weight:700">Name to show on the certificate</label><input id="nm" autocomplete="name" placeholder="Your full name" value="${esc(name)}"><p style="font-size:.9rem;margin-top:.8em">To keep your certificate, use your browser's Print option (Ctrl+P or Cmd+P) and choose "Save as PDF", or take a screenshot.</p></div>
+ <div class="certificate"><p style="margin:0;font-weight:700;color:#2f5bff">Certificate of completion</p><h3>Build It With AI: vibe coding for teachers</h3><p style="margin:.6em 0 0">This certifies that</p><div class="who" id="certName">${esc(name.trim()||'Your name')}</div><p>has successfully completed all twelve lessons (about 4–5 hours) on planning, prompting, testing, making accessible and publishing educational tools with AI.</p><div class="sig"><div><b>Monica Joshi</b><br>Course creator</div><div><b>${esc(get(K.d,''))}</b><br>Certificate ID ${esc(get(K.id,''))}</div></div></div></div>`;
+ $('nm').addEventListener('input',e=>{put(K.n,e.target.value);$('certName').textContent=e.target.value.trim()||'Your name'})}
+$('certWrap').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){cur=+a.dataset.go;list();reader()}});
+// routing
+const views=['home','lessons','build','pathways','glossary','certificate'];
+function route(){let v=location.hash.slice(1);if(v==='practice')v='build';if(!views.includes(v))v='home';
+ document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.querySelectorAll('.menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+ if(v==='certificate')cert();if(v==='pathways')paths();if(v==='build'&&!$('out').srcdoc)run();
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+function renderAll(){list();reader();prog();steps();paths();gloss();route()}
+renderAll();
+}
+</script>
+</body>
+</html>
